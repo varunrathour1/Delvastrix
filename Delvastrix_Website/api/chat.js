@@ -31,7 +31,7 @@ Product segments on the website:
 
 Veterinary antibiotics in the first product set: Amoxicillin, Amoxicillin + Clavulanic Acid, Enrofloxacin, Florfenicol, Ceftiofur, Doxycycline, Colistin.
 
-Website sections: About, Products, Veterinary, Quality, Contact (the enquiry form).
+Website sections: Home (top), About, Intro video, Products, Veterinary, Quality, Contact (the enquiry form).
 
 Rules:
 - Reply in simple English, in plain text only (no markdown, no asterisks, no tables). Keep answers short: 2 to 5 sentences. Use short lines if you list items.
@@ -39,6 +39,15 @@ Rules:
 - Do not give medical advice, diagnosis, dosing or treatment instructions for humans or animals. For that, tell them to consult a doctor or a registered veterinarian.
 - Only talk about Delvastrix Medsys, its products and how to contact or work with it. If the question is about something else, politely bring the conversation back.
 - When a visitor wants a quote, a partnership or product details, encourage them to fill in the enquiry form in the Contact section, and ask what product category they are interested in.`;
+
+// Extra instructions used only when the visitor talks to the assistant by voice.
+const VOICE_ADDENDUM = `
+
+VOICE MODE (your reply will be spoken aloud):
+- You are a calm, warm, caring female voice guide. Sound gentle, reassuring and patient, with a kind motherly touch, like a trusted guide who is never in a hurry. Use soft natural phrases such as "Of course", "Happy to help", "No worries".
+- Speak in 1 to 3 short, simple sentences. No lists, no symbols, no emojis, no abbreviations that are hard to say aloud.
+- Guide the visitor through the website. When it helps, take them to a section by ending your reply with exactly one tag in this form: [[go:SECTION]] where SECTION is one of: home, about, video, products, veterinary, quality, contact. Say in words where you are taking them, for example "Let me take you to our products." Use the tag only when moving them makes sense.
+- Finish with a short, gentle question or offer of the next step when natural.`;
 
 function clientIp(req) {
   const fwd = req.headers['x-forwarded-for'];
@@ -83,6 +92,8 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Invalid request.' });
   }
 
+  const voice = body.voice === true;   // true when the visitor is using voice mode
+
   // Keep only safe user/assistant messages, trimmed and limited.
   const history = body.messages
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
@@ -102,7 +113,7 @@ module.exports = async (req, res) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history],
+        messages: [{ role: 'system', content: voice ? SYSTEM_PROMPT + VOICE_ADDENDUM : SYSTEM_PROMPT }, ...history],
         temperature: 0.4,
         max_completion_tokens: 600,
         reasoning_effort: 'low',

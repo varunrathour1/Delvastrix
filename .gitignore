@@ -23,12 +23,53 @@ cabal.project.local~
 .ghc.environment.*
 
 # --- Delvastrix additions ---
-# Secrets and local tooling config (contains API keys): never commit
+# ===== Secrets and local tooling config (contain API keys): NEVER commit =====
+# Cursor / MCP config (holds the Stitch key and other tokens)
 .cursor/
+.cursorrules
+mcp.json
+**/mcp.json
+.mcp.json
+# Environment files (Groq, HeyGen, Vercel, Stitch keys etc.)
 .env
 .env.*
+*.env
+!.env.example
+# Vercel local link + tokens
 .vercel
+.vercel/
+.vercel_token
+# Key / certificate / credential files
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*secret*
+*secrets*
+*credential*
+*credentials*
+*token*.txt
+*apikey*
+*api-key*
+*api_key*
+service-account*.json
+# Dependencies and build leftovers
 node_modules/
-# Temporary build artifact
+**/node_modules/
+# Temporary build / deploy staging artifacts (base64 copies, deploy temp)
+*.b64.txt
+_deploy_tmp/
 Delvastrix_Website/_src/hero.b64.txt
+tailwind.out.css
+# Local logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
 
