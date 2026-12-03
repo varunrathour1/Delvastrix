@@ -127,6 +127,8 @@
         if (SECTIONS[key]) nav = SECTIONS[key];
         return '';
       })
+      .replace(/\*\*|__|`/g, '')            // the widget shows plain text, so drop stray markdown marks
+      .replace(/^\s*[*-]\s+/gm, '')         // and bullet markers at the start of a line
       .replace(/[ \t]+\n/g, '\n')
       .trim();
     return { text, nav };
