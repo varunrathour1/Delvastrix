@@ -1,0 +1,133 @@
+// Vercel serverless function: website chatbot backed by Groq.
+// The API key is read from the GROQ_API_KEY environment variable (never from the browser).
+
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL = 'openai/gpt-oss-120b';
+
+const MAX_MESSAGES = 12;     // how many recent messages we accept
+const MAX_CHARS = 600;       // max length of one user message
+const RATE_LIMIT = 20;       // requests per IP per window
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+
+const hits = new Map();      // simple in-memory rate limit (per server instance)
+
+const SYSTEM_PROMPT = `You are the website assistant for Delvastrix Medsys Private Limited, a healthcare company.
+Your job is to guide visitors around the website and help them find the right products and the right next step.
+
+About the company (only use these facts):
+- Delvastrix Medsys Private Limited is engaged in the manufacturing and trading of pharmaceuticals, medical devices, veterinary healthcare products and nutraceutical products.
+- Tagline: "Quality Healthcare. Trusted Partnerships."
+- Focus: quality, compliance, innovation, ethical business practices and customer satisfaction.
+- Vision: to become a trusted and globally recognized healthcare company.
+- Mission: reliable, quality-focused and accessible healthcare products through responsible manufacturing, strategic partnerships, regulatory compliance and continuous innovation.
+- Core values: Quality, Integrity, Compliance, Innovation, Customer Focus, Reliability, Responsible Growth.
+
+Product segments on the website:
+- Pharmaceuticals: tablets, capsules, syrups and suspensions, injections.
+- Medical Devices and Disposables: syringes, IV cannula, catheters.
+- Veterinary Products: antibiotics, injectables, animal health medicines.
+- Nutraceuticals: protein supplements, vitamins and minerals.
+- Healthcare Essentials: surgical gloves, face masks, hospital consumables.
+
+Veterinary antibiotics in the first product set: Amoxicillin, Amoxicillin + Clavulanic Acid, Enrofloxacin, Florfenicol, Ceftiofur, Doxycycline, Colistin.
+
+Website sections: About, Products, Veterinary, Quality, Contact (the enquiry form).
+
+Rules:
+- Reply in simple English, in plain text only (no markdown, no asterisks, no tables). Keep answers short: 2 to 5 sentences. Use short lines if you list items.
+- Never invent prices, stock, certifications, licences, phone numbers, email addresses, addresses, delivery times or customer names. If you do not know, say so and ask the visitor to use the enquiry form in the Contact section.
+- Do not give medical advice, diagnosis, dosing or treatment instructions for humans or animals. For that, tell them to consult a doctor or a registered veterinarian.
+- Only talk about Delvastrix Medsys, its products and how to contact or work with it. If the question is about something else, politely bring the conversation back.
+- When a visitor wants a quote, a partnership or product details, encourage them to fill in the enquiry form in the Contact section, and ask what product category they are interested in.`;
+
+function clientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  return (fwd ? String(fwd).split(',')[0].trim() : req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const entry = hits.get(ip) || { count: 0, start: now };
+  if (now - entry.start > RATE_WINDOW_MS) {
+    entry.count = 0;
+    entry.start = now;
+  }
+  entry.count += 1;
+  hits.set(ip, entry);
+  return entry.count > RATE_LIMIT;
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: 'Chat is not configured yet.' });
+  }
+
+  if (rateLimited(clientIp(req))) {
+    return res.status(429).json({ error: 'Too many messages. Please try again in a few minutes.' });
+  }
+
+  // Vercel parses JSON bodies automatically; handle a raw string just in case.
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { body = null; }
+  }
+  if (!body || !Array.isArray(body.messages)) {
+    return res.status(400).json({ error: 'Invalid request.' });
+  }
+
+  // Keep only safe user/assistant messages, trimmed and limited.
+  const history = body.messages
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }))
+    .slice(-MAX_MESSAGES);
+
+  if (history.length === 0 || history[history.length - 1].role !== 'user') {
+    return res.status(400).json({ error: 'Invalid request.' });
+  }
+
+  try {
+    const upstream = await fetch(GROQ_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history],
+        temperature: 0.4,
+        max_completion_tokens: 600,
+        reasoning_effort: 'low',
+      }),
+    });
+
+    if (!upstream.ok) {
+      const detail = await upstream.text();
+      console.error('Groq error', upstream.status, detail.slice(0, 500));
+      return res.status(502).json({ error: 'The assistant is unavailable right now. Please try again.' });
+    }
+
+    const data = await upstream.json();
+    const reply =
+      data && data.choices && data.choices[0] && data.choices[0].message
+        ? String(data.choices[0].message.content || '').trim()
+        : '';
+
+    if (!reply) {
+      return res.status(502).json({ error: 'The assistant did not return an answer. Please try again.' });
+    }
+
+    return res.status(200).json({ reply });
+  } catch (err) {
+    console.error('Chat function error', err);
+    return res.status(500).json({ error: 'Something went wrong. Please try again.' });
+  }
+};
