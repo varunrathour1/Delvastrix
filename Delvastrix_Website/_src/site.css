@@ -1,0 +1,121 @@
+/* ===== Delvastrix site extras: 3D hero, tilt cards, reveal, photo frames, video ===== */
+
+/* ---------- Hero (dark, 3D) ---------- */
+.hero-dark {
+  background:
+    radial-gradient(1000px 520px at 85% 15%, rgba(19,168,158,.28), transparent 60%),
+    radial-gradient(800px 480px at 5% 95%, rgba(224,165,38,.14), transparent 60%),
+    linear-gradient(135deg, #07182f 0%, #0b2545 55%, #0d2f52 100%);
+  color: #e8f1f8;
+}
+.hero-dark .hero-eyebrow { color: #5fe3d6; }
+.hero-dark .hero-title { color: #fff; }
+.hero-dark .hero-title .accent {
+  background: linear-gradient(90deg, #5fe3d6, #f2c14e);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-dark .hero-lead { color: #c3d4e4; }
+.hero-chip {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem 1rem; border-radius: 9999px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(8px); color: #fff;
+}
+.hero-chip .material-symbols-outlined { color: #5fe3d6; }
+
+.hero-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 620px; margin: 0 auto; touch-action: pan-y; }
+@media (max-width: 1023px) { .hero-stage { aspect-ratio: 4 / 3.4; max-height: 440px; } }
+.hero-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-stage .hero-fallback { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 1rem; }
+.hero-stage.no-3d canvas { display: none; }
+.hero-stage.no-3d .hero-fallback { display: block; }
+.hero-stage:not(.is-3d):not(.no-3d) .hero-fallback { display: block; opacity: .55; }   /* shown while the 3D scene loads */
+.hero-stage.is-3d .hero-fallback { display: none; }
+
+/* floating glass badges over the 3D scene */
+.hero-badge {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: .6rem;
+  padding: .55rem .9rem; border-radius: 1rem; color: #fff;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  animation: floaty 6s ease-in-out infinite; pointer-events: none;
+}
+.hero-badge .material-symbols-outlined { color: #f2c14e; }
+.hero-badge.b1 { left: 2%; top: 14%; }
+.hero-badge.b2 { right: 0; bottom: 18%; animation-delay: -2s; }
+.hero-badge.b3 { left: 8%; bottom: 8%; animation-delay: -4s; }
+@media (max-width: 640px) { .hero-badge { transform: scale(.85); } .hero-badge.b3 { display: none; } }
+@keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+.hero-avatars { display: flex; align-items: center; gap: .9rem; }
+.hero-avatars .stack { display: flex; }
+.hero-avatars img {
+  width: 44px; height: 44px; border-radius: 9999px; object-fit: cover;
+  border: 2px solid #0b2545; margin-left: -12px; background: #fff;
+}
+.hero-avatars img:first-child { margin-left: 0; }
+
+/* ---------- Scroll reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- 3D tilt cards ---------- */
+.tilt-wrap { perspective: 900px; }
+.tilt {
+  transform-style: preserve-3d; will-change: transform;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease-out, box-shadow .3s ease;
+}
+.tilt.is-tilting { box-shadow: 0 24px 50px -18px rgba(11,37,69,.35); }
+.tilt .tilt-pop { transform: translateZ(26px); }
+.tilt::after {   /* soft light that follows the pointer */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(19,168,158,.14), transparent 60%);
+  transition: opacity .25s ease;
+}
+.tilt.is-tilting::after { opacity: 1; }
+.tilt { position: relative; }
+
+/* ---------- Photo frames ---------- */
+.photo-frame { position: relative; border-radius: 1.5rem; }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.5rem; box-shadow: 0 30px 60px -28px rgba(11,37,69,.55); }
+.photo-frame::before {   /* offset teal block behind the photo */
+  content: ''; position: absolute; inset: 18px -18px -18px 18px; border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(19,168,158,.28), rgba(224,165,38,.22)); z-index: -1;
+}
+.photo-frame.flip::before { inset: 18px 18px -18px -18px; }
+.photo-badge {
+  position: absolute; left: -14px; bottom: 28px; display: flex; align-items: center; gap: .65rem;
+  padding: .7rem 1rem; border-radius: 1rem; background: #fff; color: #0b2545;
+  box-shadow: 0 16px 36px -10px rgba(11,37,69,.4); animation: floaty 7s ease-in-out infinite;
+}
+.photo-badge .material-symbols-outlined { color: #13a89e; }
+.photo-badge.right { left: auto; right: -14px; }
+@media (max-width: 640px) { .photo-badge { left: 8px; } .photo-badge.right { right: 8px; left: auto; } .photo-frame::before { inset: 12px -8px -12px 8px; } .photo-frame.flip::before { inset: 12px 8px -12px -8px; } }
+
+/* ---------- Team banner ---------- */
+.team-banner { position: relative; overflow: hidden; }
+.team-banner img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.team-banner::before { content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(7,24,47,.9) 0%, rgba(7,24,47,.65) 45%, rgba(7,24,47,.15) 100%); }
+.team-banner .inner { position: relative; z-index: 2; }
+@media (max-width: 768px) { .team-banner::before { background: linear-gradient(180deg, rgba(7,24,47,.88), rgba(7,24,47,.55)); } }
+
+/* ---------- Video ---------- */
+.video-shell {
+  position: relative; border-radius: 1.5rem; overflow: hidden; background: #07182f;
+  box-shadow: 0 40px 80px -30px rgba(7,24,47,.7); border: 1px solid rgba(255,255,255,.12);
+}
+.video-shell video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #07182f; }
+.video-section {
+  background:
+    radial-gradient(900px 400px at 15% 0%, rgba(19,168,158,.25), transparent 60%),
+    linear-gradient(180deg, #07182f, #0b2545);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge, .photo-badge { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .tilt { transition: none; }
+}

@@ -21,3 +21,14 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+# --- Delvastrix additions ---
+# Secrets and local tooling config (contains API keys): never commit
+.cursor/
+.env
+.env.*
+.vercel
+node_modules/
+# Temporary build artifact
+Delvastrix_Website/_src/hero.b64.txt
+

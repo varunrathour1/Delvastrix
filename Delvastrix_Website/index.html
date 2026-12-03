@@ -1,252 +1,485 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Delvastrix Medsys | Healthcare Supply</title>
   <meta name="description" content="Delvastrix Medsys Private Limited: pharmaceuticals, medical devices, veterinary products and nutraceuticals." />
+  <meta name="theme-color" content="#0b2545" />
+  <meta property="og:title" content="Delvastrix Medsys | Healthcare Supply" />
+  <meta property="og:description" content="Pharmaceuticals, medical devices, veterinary products and nutraceuticals. Quality healthcare, trusted partnerships." />
+  <meta property="og:image" content="assets/team-warehouse.jpg" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="bg-surface font-body-md text-body-md text-on-surface">
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand">Delvastrix <span>Medsys</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#veterinary">Veterinary</a>
-        <a href="#quality">Quality</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <!-- ================= Header ================= -->
+  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
+      <a href="#home" class="flex items-center gap-space-sm shrink-0">
+        <span class="material-symbols-outlined text-secondary text-[24px]">medical_services</span>
+        <span class="font-title-lg text-title-lg text-primary-container tracking-tight">Delvastrix Medsys</span>
+      </a>
+
+      <div class="flex items-center gap-space-lg">
+        <nav class="hidden md:flex items-center gap-space-lg" aria-label="Main navigation">
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#about">About</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#products">Products</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#veterinary">Veterinary</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#quality">Quality</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg transition-colors">Make an Enquiry</a>
+        <button id="menu-toggle" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant text-primary-container" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile menu -->
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/40 bg-surface-container-lowest" aria-label="Mobile navigation">
+      <div class="max-w-7xl mx-auto px-margin py-space-md flex flex-col gap-space-xs">
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#about">About</a>
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#products">Products</a>
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#veterinary">Veterinary</a>
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#quality">Quality</a>
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#contact">Contact</a>
+        <a class="mt-space-sm inline-flex items-center justify-center bg-primary-container text-on-primary font-label-lg text-label-lg px-space-md py-3 rounded-lg" href="#contact">Make an Enquiry</a>
+      </div>
+    </nav>
   </header>
 
-  <main>
+  <main class="w-full pt-16 bg-surface">
 
-    <section id="home" class="hero">
-      <div class="container">
-        <p class="eyebrow">Quality Healthcare. Trusted Partnerships.</p>
-        <h1>Your Trusted Partner in Healthcare Supply</h1>
-        <p class="lead">
-          Explore our range of pharmaceuticals, medical devices, veterinary products and
-          nutraceuticals, built on quality, compliance and reliability.
-        </p>
-        <div class="hero-actions">
-          <a href="#products" class="btn btn-primary">Explore Products</a>
-          <a href="#contact" class="btn btn-outline">Make an Enquiry</a>
+    <!-- ================= Hero (3D) ================= -->
+    <section id="home" class="hero-dark relative w-full overflow-hidden">
+      <div class="max-w-7xl mx-auto px-margin py-space-xl lg:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-center">
+          <div class="lg:col-span-6 flex flex-col items-start space-y-space-lg">
+            <span class="hero-eyebrow font-label-sm text-label-sm uppercase tracking-widest">Quality Healthcare. Trusted Partnerships.</span>
+            <h1 class="hero-title font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg">Your Trusted Partner in <span class="accent">Healthcare Supply</span></h1>
+            <p class="hero-lead font-body-lg text-body-lg max-w-xl">
+              Explore our range of pharmaceuticals, medical devices, veterinary products and nutraceuticals, built on quality, compliance and reliability.
+            </p>
+            <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+              <a href="#products" class="inline-flex items-center justify-center gap-space-sm bg-secondary text-on-secondary hover:brightness-110 font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-lg shadow-secondary/30 transition-all">
+                <span>Explore Products</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-space-sm border border-white/30 text-white hover:bg-white/10 font-label-lg text-label-lg px-space-lg py-3 rounded-lg transition-all">
+                <span>Make an Enquiry</span>
+              </a>
+              <a href="#video" class="inline-flex items-center gap-space-sm text-white/90 hover:text-white font-label-lg text-label-lg py-3 transition-colors">
+                <span class="material-symbols-outlined text-[28px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                <span>Watch the intro</span>
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+              <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>Quality</span>
+              <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">fact_check</span>Compliance</span>
+              <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">handshake</span>Reliability</span>
+            </div>
+            <div class="hero-avatars pt-space-sm">
+              <div class="stack">
+                <img src="assets/about-pharmacist.jpg" alt="" width="44" height="44" loading="lazy" style="object-position:50% 20%" />
+                <img src="assets/vet-smiling.jpg" alt="" width="44" height="44" loading="lazy" style="object-position:35% 20%" />
+                <img src="assets/partnership-handshake.jpg" alt="" width="44" height="44" loading="lazy" style="object-position:30% 25%" />
+              </div>
+              <span class="font-body-md text-body-md text-white/80">Built on people, trust and partnerships.</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="hero-stage" class="hero-stage" role="img" aria-label="Interactive 3D globe showing a healthcare supply network with floating capsules and a medical cross">
+              <canvas id="hero-canvas"></canvas>
+              <img class="hero-fallback" src="assets/hero.jpg" width="1200" height="896" alt="Abstract healthcare illustration of pharmaceuticals, medical devices and a Supply Network network" />
+              <div class="hero-badge b1"><span class="material-symbols-outlined">medication</span><span class="font-label-md text-label-md">Pharmaceuticals</span></div>
+              <div class="hero-badge b2"><span class="material-symbols-outlined">pets</span><span class="font-label-md text-label-md">Veterinary</span></div>
+              <div class="hero-badge b3"><span class="material-symbols-outlined">public</span><span class="font-label-md text-label-md">Supply Network</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="container">
-        <h2>About Us</h2>
-        <p class="section-intro">
-          Delvastrix Medsys Private Limited is a healthcare company engaged in the manufacturing and
-          trading of pharmaceuticals, medical devices, veterinary healthcare products and nutraceutical
-          products. The company focuses on quality, compliance, innovation, ethical business practices
-          and customer satisfaction.
-        </p>
-
-        <div class="cards three">
-          <article class="card">
-            <h3>Our Vision</h3>
-            <p>To become a trusted and globally recognized healthcare company delivering quality pharmaceuticals,
-              medical devices, veterinary products, and nutraceutical solutions.</p>
-          </article>
-          <article class="card">
-            <h3>Our Mission</h3>
-            <p>To provide reliable, quality-focused, and accessible healthcare products through responsible
-              manufacturing, strategic partnerships, regulatory compliance, and continuous innovation.</p>
-          </article>
-          <article class="card">
-            <h3>Our Commitment</h3>
-            <p>Quality, compliance, innovation, ethical business practices and customer satisfaction.</p>
-          </article>
+    <!-- ================= About ================= -->
+    <section id="about" class="w-full bg-surface-container-lowest py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl items-center mb-space-xl">
+          <div class="space-y-space-md reveal">
+            <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Who We Are</span>
+            <h2 class="font-headline-md text-headline-md text-primary-container">About Us</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">
+              Delvastrix Medsys Private Limited is a healthcare company engaged in the manufacturing and trading of pharmaceuticals, medical devices, veterinary healthcare products and nutraceutical products. The company focuses on quality, compliance, innovation, ethical business practices and customer satisfaction.
+            </p>
+          </div>
+          <div class="photo-frame reveal max-w-xl w-full justify-self-center lg:justify-self-end" style="--d:.1s">
+            <img src="assets/about-pharmacist.jpg" width="1152" height="864" loading="lazy" alt="A smiling pharmacist holding a tablet in a well-stocked pharmacy" />
+            <div class="photo-badge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span><span class="font-label-md text-label-md">Quality you can trust</span></div>
+          </div>
         </div>
 
-        <h3 class="sub-heading">Our Core Values</h3>
-        <ul class="values">
-          <li>Quality</li>
-          <li>Integrity</li>
-          <li>Compliance</li>
-          <li>Innovation</li>
-          <li>Customer Focus</li>
-          <li>Reliability</li>
-          <li>Responsible Growth</li>
-        </ul>
-      </div>
-    </section>
+        <div class="tilt-wrap grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+          <div class="tilt reveal bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col space-y-space-sm" style="--d:0.00s">
+            <div class="w-11 h-11 rounded-lg bg-primary-fixed flex items-center justify-center text-primary-container mb-space-xs">
+              <span class="material-symbols-outlined text-[24px]">visibility</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Our Vision</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">To become a trusted and globally recognized healthcare company delivering quality pharmaceuticals, medical devices, veterinary products, and nutraceutical solutions.</p>
+          </div>
+          <div class="tilt reveal bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col space-y-space-sm" style="--d:0.08s">
+            <div class="w-11 h-11 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant mb-space-xs">
+              <span class="material-symbols-outlined text-[24px]">track_changes</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Our Mission</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">To provide reliable, quality-focused, and accessible healthcare products through responsible manufacturing, strategic partnerships, regulatory compliance, and continuous innovation.</p>
+          </div>
+          <div class="tilt reveal bg-surface rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col space-y-space-sm" style="--d:0.16s">
+            <div class="w-11 h-11 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant mb-space-xs">
+              <span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Our Commitment</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Quality, compliance, innovation, ethical business practices and customer satisfaction.</p>
+          </div>
+        </div>
 
-    <section id="products" class="section alt">
-      <div class="container">
-        <h2>Our Product Segments</h2>
-        <p class="section-intro">Five product segments serving hospitals, pharmacies, clinics and animal health providers.</p>
-
-        <div class="cards">
-          <article class="card">
-            <h3>Pharmaceuticals</h3>
-            <ul>
-              <li>Tablets</li>
-              <li>Capsules</li>
-              <li>Syrups &amp; Suspensions</li>
-              <li>Injections</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Medical Devices &amp; Disposables</h3>
-            <ul>
-              <li>Syringes</li>
-              <li>IV Cannula</li>
-              <li>Catheters</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Veterinary Products</h3>
-            <ul>
-              <li>Antibiotics</li>
-              <li>Injectables</li>
-              <li>Animal health medicines</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Nutraceuticals</h3>
-            <ul>
-              <li>Protein Supplements</li>
-              <li>Vitamins &amp; Minerals</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Healthcare Essentials</h3>
-            <ul>
-              <li>Surgical Gloves</li>
-              <li>Face Masks</li>
-              <li>Hospital Consumables</li>
-            </ul>
-          </article>
+        <div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
+          <span class="font-label-md text-label-md text-on-surface-variant mr-space-sm">Core Values:</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Quality</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Integrity</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Compliance</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Innovation</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Customer Focus</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Reliability</span>
+          <span class="bg-surface-container-low text-primary-container font-label-md text-label-md px-space-md py-1.5 rounded-full">Responsible Growth</span>
         </div>
       </div>
     </section>
 
-    <section id="veterinary" class="section">
-      <div class="container">
-        <h2>Veterinary Medicines</h2>
-        <p class="section-intro">
-          Our veterinary range starts with a core set of antibiotics. The first set of products is listed below.
-          Each product will have its own detail page covering composition, dosage form, target species,
-          indications, dosage, withdrawal period, storage and packaging.
-        </p>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Priority</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Amoxicillin</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Amoxicillin + Clavulanic Acid</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Enrofloxacin</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Florfenicol</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Ceftiofur</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Doxycycline</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-              <tr><td>Colistin</td><td>Antibiotic</td><td class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</td></tr>
-            </tbody>
-          </table>
+    <!-- ================= Products ================= -->
+    <section id="products" class="w-full bg-surface-container-low py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="max-w-2xl space-y-space-sm mb-space-xl">
+          <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Portfolio</span>
+          <h2 class="font-headline-md text-headline-md text-primary-container">Product Segments</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Five product segments serving hospitals, pharmacies, clinics and animal health providers.</p>
         </div>
-        <p class="note">Priority is our internal ranking for the first product launch. Product details will be confirmed before listing.</p>
+
+        <div class="tilt-wrap grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col space-y-space-md" style="--d:0.00s">
+            <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-[26px]">medication</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Pharmaceuticals</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Tablets, Capsules, Syrups &amp; Suspensions, Injections</p>
+          </div>
+
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col space-y-space-md" style="--d:0.08s">
+            <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+              <span class="material-symbols-outlined text-[26px]">vaccines</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Medical Devices &amp; Disposables</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Syringes, IV Cannula, Catheters</p>
+          </div>
+
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col space-y-space-md" style="--d:0.16s">
+            <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+              <span class="material-symbols-outlined text-[26px]">pets</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Veterinary Products</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Antibiotics, Injectables, Animal health medicines</p>
+          </div>
+
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col space-y-space-md" style="--d:0.24s">
+            <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+              <span class="material-symbols-outlined text-[26px]">nutrition</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Nutraceuticals</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Protein Supplements, Vitamins &amp; Minerals</p>
+          </div>
+
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col space-y-space-md" style="--d:0.32s">
+            <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-[26px]">masks</span>
+            </div>
+            <h3 class="font-title-lg text-title-lg text-primary-container">Healthcare Essentials</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Surgical Gloves, Face Masks, Hospital Consumables</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="quality" class="section alt">
-      <div class="container">
-        <h2>Quality &amp; Compliance</h2>
-        <p class="section-intro">We build trust through clear standards in every step of our work.</p>
-        <div class="cards four">
-          <article class="card small"><h3>Quality</h3><p>Consistent product standards in every batch.</p></article>
-          <article class="card small"><h3>Compliance</h3><p>Work that follows regulatory requirements.</p></article>
-          <article class="card small"><h3>Integrity</h3><p>Ethical business practices with every partner.</p></article>
-          <article class="card small"><h3>Reliability</h3><p>Dependable supply for our customers.</p></article>
+    <!-- ================= Veterinary ================= -->
+    <section id="veterinary" class="w-full bg-surface-container-lowest py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl items-center mb-16">
+          <div class="photo-frame flip reveal max-w-md w-full justify-self-center lg:justify-self-start order-2 lg:order-1">
+            <img src="assets/vet-smiling.jpg" width="832" height="864" loading="lazy" alt="A smiling veterinarian with a stethoscope gently holding a young calf" />
+            <div class="photo-badge right"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span><span class="font-label-md text-label-md">Caring for animal health</span></div>
+          </div>
+          <div class="space-y-space-sm reveal order-1 lg:order-2" style="--d:.1s">
+            <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Animal Health</span>
+            <h2 class="font-headline-md text-headline-md text-primary-container">Veterinary Medicines</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Our veterinary range starts with a core set of antibiotics. The first set of products is listed below.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">01</span>
+              <span class="font-title-md text-title-md text-primary-container">Amoxicillin</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">02</span>
+              <span class="font-title-md text-title-md text-primary-container">Amoxicillin + Clavulanic Acid</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">03</span>
+              <span class="font-title-md text-title-md text-primary-container">Enrofloxacin</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">04</span>
+              <span class="font-title-md text-title-md text-primary-container">Florfenicol</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">05</span>
+              <span class="font-title-md text-title-md text-primary-container">Ceftiofur</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">06</span>
+              <span class="font-title-md text-title-md text-primary-container">Doxycycline</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <div class="bg-surface rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-primary-fixed text-primary-container font-label-md text-label-md flex items-center justify-center shrink-0">07</span>
+              <span class="font-title-md text-title-md text-primary-container">Colistin</span>
+            </div>
+            <span class="text-tertiary-fixed-dim tracking-wider shrink-0" role="img" aria-label="5 out of 5 priority">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+        </div>
+
+        <div class="mt-space-lg flex items-start gap-space-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">info</span>
+          <p class="font-body-md text-body-md">Priority is our internal ranking for the first product launch. Product details are confirmed before listing.</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container contact-grid">
-        <div>
-          <h2>Make an Enquiry</h2>
-          <p class="section-intro">
-            Tell us what you need and our team will get back to you.
-          </p>
-          <ul class="contact-details">
-            <li><strong>Company:</strong> Delvastrix Medsys Private Limited</li>
-            <li><strong>Email:</strong> [add email address]</li>
-            <li><strong>Phone:</strong> [add phone number]</li>
-            <li><strong>Address:</strong> [add office address]</li>
-          </ul>
+    <!-- ================= Quality ================= -->
+    <section id="quality" class="w-full bg-surface-container-low py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="max-w-2xl space-y-space-sm mb-space-xl">
+          <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Standards</span>
+          <h2 class="font-headline-md text-headline-md text-primary-container">Quality &amp; Compliance</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">We build trust through clear standards in every step of our work.</p>
         </div>
 
-        <form class="enquiry-form" id="enquiry-form">
-          <label>Name
-            <input type="text" name="name" required />
-          </label>
-          <label>Company
-            <input type="text" name="company" />
-          </label>
-          <label>Email
-            <input type="email" name="email" required />
-          </label>
-          <label>Phone
-            <input type="tel" name="phone" />
-          </label>
-          <label>Interested in
-            <select name="interest">
-              <option>Pharmaceuticals</option>
-              <option>Medical Devices &amp; Disposables</option>
-              <option>Veterinary Products</option>
-              <option>Nutraceuticals</option>
-              <option>Healthcare Essentials</option>
-              <option>Partnership</option>
-            </select>
-          </label>
-          <label>Message
-            <textarea name="message" rows="4"></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Send Enquiry</button>
-          <p class="form-status" id="form-status" role="status"></p>
-        </form>
+        <div class="tilt-wrap grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col space-y-space-sm" style="--d:0.00s">
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+              <span class="material-symbols-outlined text-[22px]">verified</span>
+            </div>
+            <h3 class="font-title-md text-title-md text-primary-container">Quality</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Consistent product standards in every batch.</p>
+          </div>
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col space-y-space-sm" style="--d:0.08s">
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-[22px]">gavel</span>
+            </div>
+            <h3 class="font-title-md text-title-md text-primary-container">Compliance</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Work that follows regulatory requirements.</p>
+          </div>
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col space-y-space-sm" style="--d:0.16s">
+            <div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+              <span class="material-symbols-outlined text-[22px]">shield</span>
+            </div>
+            <h3 class="font-title-md text-title-md text-primary-container">Integrity</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Ethical business practices with every partner.</p>
+          </div>
+          <div class="tilt reveal bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col space-y-space-sm" style="--d:0.24s">
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+              <span class="material-symbols-outlined text-[22px]">local_shipping</span>
+            </div>
+            <h3 class="font-title-md text-title-md text-primary-container">Reliability</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Dependable supply for our customers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Team banner ================= -->
+    <section class="team-banner w-full min-h-[420px] flex items-center" aria-label="Our people">
+      <img src="assets/team-warehouse.jpg" width="1280" height="720" loading="lazy" alt="A smiling team of healthcare supply professionals in a stocked warehouse" />
+      <div class="inner max-w-7xl mx-auto px-margin py-20 w-full">
+        <div class="max-w-xl space-y-space-md reveal">
+          <span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase tracking-widest">Our People</span>
+          <h2 class="font-headline-md text-headline-md text-white">People behind every delivery</h2>
+          <p class="font-body-lg text-body-lg text-white/85">Healthcare supply is about people. Careful teams, clear process and honest communication help us deliver quality products with care.</p>
+          <a href="#contact" class="inline-flex items-center gap-space-sm bg-secondary text-on-secondary hover:brightness-110 font-label-lg text-label-lg px-space-lg py-3 rounded-lg transition-all">
+            <span>Talk to our team</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="w-full bg-surface-container-lowest py-20">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+
+          <div class="lg:col-span-5 space-y-space-lg">
+            <div class="photo-frame reveal max-w-md mb-space-xl">
+              <img src="assets/partnership-handshake.jpg" width="1152" height="864" loading="lazy" alt="A doctor and a business partner smiling and shaking hands across a desk" class="aspect-[4/3]" />
+              <div class="photo-badge"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span><span class="font-label-md text-label-md">Let's work together</span></div>
+            </div>
+            <div class="space-y-space-sm">
+              <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Get In Touch</span>
+              <h2 class="font-headline-md text-headline-md text-primary-container">Make an Enquiry</h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant">Tell us what you need and our team will get back to you.</p>
+            </div>
+
+            <div class="bg-surface rounded-xl p-space-lg space-y-space-md shadow-sm">
+              <h3 class="font-title-lg text-title-lg text-primary-container">Delvastrix Medsys Private Limited</h3>
+              <div class="space-y-space-md">
+                <div class="flex items-start gap-space-md">
+                  <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">location_on</span>
+                  <div>
+                    <div class="font-label-md text-label-md text-primary-container">Address</div>
+                    <div class="font-body-md text-body-md text-on-surface-variant">[add office address]</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-space-md">
+                  <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">call</span>
+                  <div>
+                    <div class="font-label-md text-label-md text-primary-container">Phone</div>
+                    <div class="font-body-md text-body-md text-on-surface-variant">[add phone number]</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-space-md">
+                  <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">mail</span>
+                  <div>
+                    <div class="font-label-md text-label-md text-primary-container">Email</div>
+                    <div class="font-body-md text-body-md text-on-surface-variant">[add email address]</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="enquiry-form" class="bg-surface rounded-xl p-space-lg lg:p-space-xl shadow-md space-y-space-md border border-outline-variant/40">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                <div class="space-y-space-xs">
+                  <label class="block font-label-md text-label-md text-primary-container" for="enquiry-name">Name</label>
+                  <input id="enquiry-name" name="name" type="text" required placeholder="Your full name" class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30" />
+                </div>
+                <div class="space-y-space-xs">
+                  <label class="block font-label-md text-label-md text-primary-container" for="enquiry-company">Company</label>
+                  <input id="enquiry-company" name="company" type="text" placeholder="Organization or hospital name" class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                <div class="space-y-space-xs">
+                  <label class="block font-label-md text-label-md text-primary-container" for="enquiry-email">Email</label>
+                  <input id="enquiry-email" name="email" type="email" required placeholder="name@company.com" class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30" />
+                </div>
+                <div class="space-y-space-xs">
+                  <label class="block font-label-md text-label-md text-primary-container" for="enquiry-phone">Phone</label>
+                  <input id="enquiry-phone" name="phone" type="tel" placeholder="Phone number" class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30" />
+                </div>
+              </div>
+              <div class="space-y-space-xs">
+                <label class="block font-label-md text-label-md text-primary-container" for="enquiry-interest">Interested in</label>
+                <select id="enquiry-interest" name="interest" class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30">
+                  <option>Pharmaceuticals</option>
+                  <option>Medical Devices &amp; Disposables</option>
+                  <option>Veterinary Products</option>
+                  <option>Nutraceuticals</option>
+                  <option>Healthcare Essentials</option>
+                  <option>Partnership</option>
+                </select>
+              </div>
+              <div class="space-y-space-xs">
+                <label class="block font-label-md text-label-md text-primary-container" for="enquiry-message">Message</label>
+                <textarea id="enquiry-message" name="message" rows="4" placeholder="Tell us about your requirements..." class="w-full p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30 resize-y"></textarea>
+              </div>
+              <div class="pt-space-xs flex flex-wrap items-center gap-space-md">
+                <button type="submit" class="inline-flex items-center justify-center gap-space-sm bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-sm hover:shadow-md transition-all">
+                  <span>Send Enquiry</span>
+                  <span class="material-symbols-outlined text-[18px]">send</span>
+                </button>
+                <span id="form-status" role="status" class="font-label-md text-label-md text-secondary"></span>
+              </div>
+            </form>
+          </div>
+
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-brand">Delvastrix Medsys Private Limited</p>
-        <p>Quality Healthcare. Trusted Partnerships.</p>
+  <!-- ================= Footer ================= -->
+  <footer class="w-full bg-surface-container-low border-t border-outline-variant/40 py-space-xl">
+    <div class="max-w-7xl mx-auto px-margin">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl pb-space-lg border-b border-outline-variant/40">
+        <div class="space-y-space-sm">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-secondary text-[22px]">medical_services</span>
+            <span class="font-title-lg text-title-lg text-primary-container">Delvastrix Medsys Private Limited</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant">Quality Healthcare. Trusted Partnerships.</p>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-label-lg text-on-surface mb-space-md">Quick Links</h3>
+          <ul class="space-y-space-sm">
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#about">About</a></li>
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#products">Products</a></li>
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#veterinary">Veterinary</a></li>
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#quality">Quality</a></li>
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-label-lg text-on-surface mb-space-md">Contact Information</h3>
+          <ul class="space-y-space-sm font-body-md text-body-md text-on-surface-variant">
+            <li class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">location_on</span><span>[add office address]</span></li>
+            <li class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[18px]">call</span><span>[add phone number]</span></li>
+            <li class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[18px]">mail</span><span>[add email address]</span></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <p><a href="#about">About</a></p>
-        <p><a href="#products">Products</a></p>
-        <p><a href="#veterinary">Veterinary</a></p>
-        <p><a href="#contact">Contact</a></p>
-      </div>
-      <div>
-        <p>[add address]</p>
-        <p>[add phone] | [add email]</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">&copy; 2026 Delvastrix Medsys Private Limited. All rights reserved.</div>
+      <div class="pt-space-lg text-center font-body-sm text-body-sm text-on-surface-variant">&copy; 2026 Delvastrix Medsys Private Limited. All rights reserved.<br /><span class="text-[12px] opacity-80">Photographs and the presenter video are AI-generated and for illustration only.</span></div>
     </div>
   </footer>
 
+  <script src="hero3d.js" defer></script>
   <script src="script.js"></script>
   <script src="chat.js"></script>
 </body>
