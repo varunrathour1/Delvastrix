@@ -669,7 +669,7 @@ function buildMask() {
       var o = seg(p, 0.55 + i * 0.1, 0.9 + i * 0.05);
       l.material.opacity = o;
       l.visible = o > 0.01;
-      tmp.set(0.55, 0.85 - i * 0.02, 0);
+      tmp.set(0.15, 0.8 + i * 0.32, 0);
       layers[i].localToWorld(tmp);
       g.worldToLocal(tmp);
       l.position.copy(tmp);

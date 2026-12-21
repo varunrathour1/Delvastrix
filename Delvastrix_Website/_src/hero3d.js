@@ -141,7 +141,7 @@ import './studio3d.js';
       uniforms: { sunDir: { value: SUN } },
       vertexShader: 'varying vec3 vN; varying vec3 vNW; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vNW = normalize(mat3(modelMatrix) * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vP = mv.xyz; gl_Position = projectionMatrix * mv; }',
       // back faces: 0 at the outer silhouette, rising toward the planet's limb, so the glow fades out softly
-      fragmentShader: 'uniform vec3 sunDir; varying vec3 vN; varying vec3 vNW; varying vec3 vP; void main(){ float d = dot(-vN, normalize(-vP)); float i = pow(clamp(d * 1.85, 0.0, 1.0), 2.6); float lit = 0.3 + 0.7 * smoothstep(-0.35, 0.5, dot(vNW, sunDir)); gl_FragColor = vec4(vec3(0.35,0.65,1.0) * i * lit * 1.25, 1.0); }',
+      fragmentShader: 'uniform vec3 sunDir; varying vec3 vN; varying vec3 vNW; varying vec3 vP; void main(){ float d = dot(-vN, normalize(-vP)); float i = pow(clamp(d * 1.85, 0.0, 1.0), 2.6); float lit = 0.3 + 0.7 * smoothstep(-0.35, 0.5, dot(vNW, sunDir)); gl_FragColor = vec4(vec3(0.35,0.65,1.0) * lit * 1.25, i * 0.9); }',
       blending: AdditiveBlending, side: BackSide, transparent: true, depthWrite: false,
     })
   );
