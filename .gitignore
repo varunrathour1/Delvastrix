@@ -72,4 +72,6 @@ tailwind.out.css
 npm-debug.log*
 .DS_Store
 Thumbs.db
+# Extracted staging JSON (contains presigned S3 URLs)
+extracted_info.json
 

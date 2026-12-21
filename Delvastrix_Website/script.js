@@ -58,6 +58,44 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
   });
 })();
 
+// Featured products: category filter tabs + quick-enquire buttons
+(function () {
+  const filters = document.querySelectorAll('#product-filters .filter-btn');
+  const cards = document.querySelectorAll('#featured-grid .product-card');
+  const activeCls = ['bg-primary-container', 'text-on-primary'];
+  const idleCls = ['bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/50'];
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter;
+      filters.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-selected', String(on));
+        b.classList.toggle('active', on);
+        activeCls.forEach((c) => b.classList.toggle(c, on));
+        idleCls.forEach((c) => b.classList.toggle(c, !on));
+      });
+      cards.forEach((card) => {
+        card.classList.toggle('hidden', target !== 'all' && card.dataset.category !== target);
+      });
+    });
+  });
+
+  document.querySelectorAll('.enquire-product').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const interest = document.getElementById('enquiry-interest');
+      const message = document.getElementById('enquiry-message');
+      const contact = document.getElementById('contact');
+      if (interest && btn.dataset.category) interest.value = btn.dataset.category;
+      if (message && btn.dataset.product) {
+        message.value = `I would like to enquire about ${btn.dataset.product}.`;
+      }
+      if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (message) setTimeout(() => message.focus(), 450);
+    });
+  });
+})();
+
 // Enquiry form (front-end only: shows a confirmation, does not send email yet)
 const enquiryForm = document.getElementById('enquiry-form');
 const formStatus = document.getElementById('form-status');

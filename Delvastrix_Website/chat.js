@@ -15,7 +15,7 @@
   ];
 
   // Sections the voice guide is allowed to scroll to (whitelist: the model can only pick from these)
-  const SECTIONS = { home: 'home', about: 'about', video: 'video', products: 'products', veterinary: 'veterinary', quality: 'quality', contact: 'contact' };
+  const SECTIONS = { home: 'home', about: 'about', video: 'video', products: 'products', featured: 'featured', veterinary: 'veterinary', quality: 'quality', contact: 'contact' };
 
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const synth = window.speechSynthesis;
