@@ -65,17 +65,23 @@ function text(x, str, px, color, cx, cy, weight, align) {
   x.fillText(str, cx, cy);
 }
 
-// medical cross + DELVASTRIX MEDSYS wordmark
+var LOGO = null;   // assets/logo-mark.png once loaded
+
+// logo mark (or a medical cross fallback) + DELVASTRIX MEDSYS wordmark
 function brand(x, cx, cy, px, color, crossColor) {
   x.font = '700 ' + px + 'px ' + FONT;
   var label = 'DELVASTRIX MEDSYS';
   var tw = x.measureText(label).width;
-  var s = px * 0.9, gap = px * 0.45;
+  var s = LOGO ? px * 1.7 : px * 0.9, gap = px * 0.45;
   var startX = cx - (tw + s + gap) / 2;
-  x.fillStyle = crossColor || TEAL;
-  var bar = s / 3;
-  x.fillRect(startX + bar, cy - s / 2, bar, s);
-  x.fillRect(startX, cy - bar / 2, s, bar);
+  if (LOGO) {
+    x.drawImage(LOGO, startX, cy - s / 2, s, s);
+  } else {
+    x.fillStyle = crossColor || TEAL;
+    var bar = s / 3;
+    x.fillRect(startX + bar, cy - s / 2, bar, s);
+    x.fillRect(startX, cy - bar / 2, s, bar);
+  }
   x.fillStyle = color;
   x.textAlign = 'left';
   x.textBaseline = 'middle';
@@ -713,9 +719,16 @@ var BUILDERS = {
   function start() {
     if (started) return;
     started = true;
-    var ready = document.fonts && document.fonts.load
+    var logoReady = new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { LOGO = img; resolve(); };
+      img.onerror = function () { resolve(); };
+      img.src = 'assets/logo-mark.png';
+    });
+    var fontsReady = document.fonts && document.fonts.load
       ? Promise.all([document.fonts.load("700 40px 'Plus Jakarta Sans'"), document.fonts.load("600 40px 'Plus Jakarta Sans'")])
       : Promise.resolve();
+    var ready = Promise.all([logoReady, fontsReady]);
     ready.then(boot, boot);
   }
 
