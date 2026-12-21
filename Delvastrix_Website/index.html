@@ -30,13 +30,14 @@
 
       <div class="flex items-center gap-space-lg">
         <nav class="hidden md:flex items-center gap-space-lg" aria-label="Main navigation">
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#studio">3D Studio</a>
           <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#about">About</a>
           <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#products">Products</a>
           <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#veterinary">Veterinary</a>
-          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#quality">Quality</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#partner">Partner</a>
           <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary-container transition-colors" href="#contact">Contact</a>
         </nav>
-        <a href="#contact" class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg transition-colors">Make an Enquiry</a>
+        <a href="#partner" class="hidden sm:inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-lg transition-colors"><span class="material-symbols-outlined text-[18px]">handshake</span>Become a Distributor</a>
         <button id="menu-toggle" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant text-primary-container" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
           <span class="material-symbols-outlined">menu</span>
         </button>
@@ -46,10 +47,11 @@
     <!-- Mobile menu -->
     <nav id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/40 bg-surface-container-lowest" aria-label="Mobile navigation">
       <div class="max-w-7xl mx-auto px-margin py-space-md flex flex-col gap-space-xs">
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#studio">3D Product Studio</a>
         <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#about">About</a>
         <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#products">Products</a>
         <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#veterinary">Veterinary</a>
-        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#quality">Quality</a>
+        <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#partner">Become a Distributor</a>
         <a class="py-2 font-label-lg text-label-lg text-on-surface-variant" href="#contact">Contact</a>
         <a class="mt-space-sm inline-flex items-center justify-center bg-primary-container text-on-primary font-label-lg text-label-lg px-space-md py-3 rounded-lg" href="#contact">Make an Enquiry</a>
       </div>
@@ -69,19 +71,26 @@
               Explore our range of pharmaceuticals, medical devices, veterinary products and nutraceuticals, built on quality, compliance and reliability.
             </p>
             <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
-              <a href="#products" class="inline-flex items-center justify-center gap-space-sm bg-secondary text-on-secondary hover:brightness-110 font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-lg shadow-secondary/30 transition-all">
-                <span>Explore Products</span>
-                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <a href="#studio" class="inline-flex items-center justify-center gap-space-sm bg-secondary text-on-secondary hover:brightness-110 font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-lg shadow-secondary/30 transition-all">
+                <span class="material-symbols-outlined text-[20px]">3d_rotation</span>
+                <span>Touch Our Products in 3D</span>
               </a>
-              <a href="#contact" class="inline-flex items-center justify-center gap-space-sm border border-white/30 text-white hover:bg-white/10 font-label-lg text-label-lg px-space-lg py-3 rounded-lg transition-all">
-                <span>Make an Enquiry</span>
+              <a href="#partner" class="inline-flex items-center justify-center gap-space-sm border border-white/30 text-white hover:bg-white/10 font-label-lg text-label-lg px-space-lg py-3 rounded-lg transition-all">
+                <span class="material-symbols-outlined text-[18px]">handshake</span>
+                <span>Become a Distributor</span>
               </a>
               <a href="#video" class="inline-flex items-center gap-space-sm text-white/90 hover:text-white font-label-lg text-label-lg py-3 transition-colors">
                 <span class="material-symbols-outlined text-[28px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">play_circle</span>
                 <span>Watch the intro</span>
               </a>
             </div>
-            <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+            <div class="hero-stats w-full max-w-xl">
+              <a href="#products" class="stat"><strong>6</strong><span>Product segments</span></a>
+              <a href="#featured" class="stat"><strong>8</strong><span>Featured products</span></a>
+              <a href="#veterinary" class="stat"><strong>7</strong><span>Veterinary antibiotics</span></a>
+              <a href="#studio" class="stat"><strong>360&deg;</strong><span>Interactive 3D</span></a>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm">
               <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>Quality</span>
               <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">fact_check</span>Compliance</span>
               <span class="hero-chip font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">handshake</span>Reliability</span>
@@ -97,7 +106,7 @@
           </div>
 
           <div class="lg:col-span-6">
-            <div id="hero-stage" class="hero-stage" role="img" aria-label="Interactive 3D globe showing a healthcare supply network with floating capsules and a medical cross">
+            <div id="hero-stage" class="hero-stage" role="img" aria-label="Interactive 3D Earth with a glowing healthcare supply network and floating capsules">
               <canvas id="hero-canvas"></canvas>
               <img class="hero-fallback" src="assets/hero.jpg" width="1200" height="896" alt="Abstract healthcare illustration of pharmaceuticals, medical devices and a Supply Network network" />
               <div class="hero-badge b1"><span class="material-symbols-outlined">medication</span><span class="font-label-md text-label-md">Pharmaceuticals</span></div>
@@ -105,6 +114,63 @@
               <div class="hero-badge b3"><span class="material-symbols-outlined">public</span><span class="font-label-md text-label-md">Supply Network</span></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3D Product Studio ================= -->
+    <section id="studio" class="studio-section w-full py-20" aria-labelledby="studio-title">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-lg">
+          <div class="max-w-2xl space-y-space-sm reveal">
+            <span class="studio-eyebrow font-label-sm text-label-sm uppercase tracking-widest">Touch. Turn. Explore.</span>
+            <h2 id="studio-title" class="font-headline-md text-headline-md text-white">3D Product Studio</h2>
+            <p class="font-body-lg text-body-lg text-white/75">Pick any product, spin it with your finger or mouse, and tap it to see how it works. Every product, in your hands.</p>
+          </div>
+          <div class="studio-legend reveal" style="--d:.1s">
+            <span><span class="material-symbols-outlined">pan_tool</span>Drag to rotate</span>
+            <span><span class="material-symbols-outlined">touch_app</span>Tap to interact</span>
+            <span><span class="material-symbols-outlined">zoom_in</span>Zoom in</span>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div id="studio-stage" class="studio-stage reveal">
+            <canvas id="studio-canvas" aria-label="Interactive 3D product model. Drag to rotate, tap the product to interact."></canvas>
+            <div class="studio-loading" aria-hidden="true"><span></span>Loading 3D studio&hellip;</div>
+            <div class="studio-hint" aria-hidden="true"><span class="material-symbols-outlined">swipe</span>Drag to spin &middot; Tap the product</div>
+            <div class="studio-zoom">
+              <button type="button" id="studio-zoom-in" aria-label="Zoom in"><span class="material-symbols-outlined">add</span></button>
+              <button type="button" id="studio-zoom-out" aria-label="Zoom out"><span class="material-symbols-outlined">remove</span></button>
+            </div>
+            <div class="studio-fallback">3D needs WebGL. Please try a recent browser, or browse the product photos below.</div>
+          </div>
+
+          <aside class="studio-info reveal" style="--d:.1s" aria-live="polite">
+            <span id="studio-cat" class="studio-cat font-label-sm text-label-sm">Pharmaceuticals</span>
+            <h3 id="studio-name" class="font-title-lg text-title-lg text-white">Paracetamol Tablets &ndash; 500 mg</h3>
+            <p id="studio-desc" class="font-body-md text-body-md text-white/70">Analgesic and antipyretic tablets, 500 mg, supplied in blister strips.</p>
+            <button type="button" id="studio-action" class="studio-action" aria-pressed="false">
+              <span class="material-symbols-outlined">touch_app</span>
+              <span id="studio-action-label">Pop a tablet</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="studio-reset" class="studio-ghost"><span class="material-symbols-outlined text-[18px]">restart_alt</span>Reset view</button>
+              <button type="button" id="studio-enquire" class="enquire-product studio-ghost gold" data-product="Paracetamol Tablets – 500 mg" data-category="Pharmaceuticals"><span class="material-symbols-outlined text-[18px]">shopping_bag</span>Enquire</button>
+            </div>
+            <p class="studio-note font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">info</span>Illustrative 3D models. Packaging shown is representative.</p>
+          </aside>
+        </div>
+
+        <div class="studio-picks" role="tablist" aria-label="Choose a product to view in 3D">
+          <button type="button" class="studio-pick active" data-model="paracetamol" role="tab" aria-selected="true"><img src="assets/products/paracetamol-tablets-500-mg.jpg" alt="" width="64" height="64" loading="lazy" /><span>Paracetamol 500 mg</span></button>
+          <button type="button" class="studio-pick" data-model="vitc" role="tab" aria-selected="false"><img src="assets/products/vitamin-c-tablets.jpg" alt="" width="64" height="64" loading="lazy" /><span>Vitamin C</span></button>
+          <button type="button" class="studio-pick" data-model="syringe" role="tab" aria-selected="false"><img src="assets/products/disposable-syringe-5-ml.jpg" alt="" width="64" height="64" loading="lazy" /><span>Syringe 5 ml</span></button>
+          <button type="button" class="studio-pick" data-model="cannula" role="tab" aria-selected="false"><img src="assets/products/iv-cannula-18g.jpg" alt="" width="64" height="64" loading="lazy" /><span>IV Cannula 18G</span></button>
+          <button type="button" class="studio-pick" data-model="protein" role="tab" aria-selected="false"><img src="assets/products/protein-supplement-powder.jpg" alt="" width="64" height="64" loading="lazy" /><span>Protein Powder</span></button>
+          <button type="button" class="studio-pick" data-model="multivit" role="tab" aria-selected="false"><img src="assets/products/multivitamin-supplement.jpg" alt="" width="64" height="64" loading="lazy" /><span>Multivitamin</span></button>
+          <button type="button" class="studio-pick" data-model="gloves" role="tab" aria-selected="false"><img src="assets/products/surgical-gloves.jpg" alt="" width="64" height="64" loading="lazy" /><span>Surgical Gloves</span></button>
+          <button type="button" class="studio-pick" data-model="mask" role="tab" aria-selected="false"><img src="assets/products/3-ply-face-mask.jpg" alt="" width="64" height="64" loading="lazy" /><span>3-Ply Mask</span></button>
         </div>
       </div>
     </section>
@@ -268,10 +334,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Pharmaceuticals</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Paracetamol Tablets &ndash; 500 mg</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Paracetamol Tablets – 500 mg" data-category="Pharmaceuticals">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="paracetamol">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Paracetamol Tablets – 500 mg" data-category="Pharmaceuticals">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -285,10 +357,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Pharmaceuticals</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Vitamin C Tablets</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Vitamin C Tablets" data-category="Pharmaceuticals">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="vitc">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Vitamin C Tablets" data-category="Pharmaceuticals">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -302,10 +380,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Medical Devices</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Disposable Syringe &ndash; 5 ml</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Disposable Syringe – 5 ml" data-category="Medical Devices & Disposables">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="syringe">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Disposable Syringe – 5 ml" data-category="Medical Devices & Disposables">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -319,10 +403,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Medical Devices</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">IV Cannula &ndash; 18G</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="IV Cannula – 18G" data-category="Medical Devices & Disposables">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="cannula">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="IV Cannula – 18G" data-category="Medical Devices & Disposables">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -336,10 +426,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Nutraceuticals</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Protein Supplement Powder</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Protein Supplement Powder" data-category="Nutraceuticals">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="protein">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Protein Supplement Powder" data-category="Nutraceuticals">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -353,10 +449,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Nutraceuticals</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Multivitamin Supplement</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Multivitamin Supplement" data-category="Nutraceuticals">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="multivit">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Multivitamin Supplement" data-category="Nutraceuticals">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -370,10 +472,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Healthcare Essentials</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">Surgical Gloves</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Surgical Gloves" data-category="Healthcare Essentials">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="gloves">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="Surgical Gloves" data-category="Healthcare Essentials">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -387,10 +495,16 @@
                   <span class="font-label-sm text-label-sm text-secondary">Healthcare Essentials</span>
                   <h3 class="font-title-md text-title-md text-primary-container mt-1">3-Ply Face Mask</h3>
                 </div>
-                <button type="button" class="enquire-product mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="3-Ply Face Mask" data-category="Healthcare Essentials">
-                  <span>Enquire</span>
-                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </button>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <button type="button" class="view-3d inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-secondary text-on-secondary hover:brightness-110 font-label-md text-label-md transition-all" data-model="mask">
+                    <span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+                    <span>View in 3D</span>
+                  </button>
+                  <button type="button" class="enquire-product inline-flex items-center justify-center gap-1 py-2 px-2 rounded-lg bg-surface-container-low hover:bg-primary-container text-primary-container hover:text-on-primary font-label-md text-label-md transition-colors" data-product="3-Ply Face Mask" data-category="Healthcare Essentials">
+                    <span>Enquire</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -514,6 +628,67 @@
       </div>
     </section>
 
+    <!-- ================= Become a distributor ================= -->
+    <section id="partner" class="partner-section w-full py-20" aria-labelledby="partner-title">
+      <div class="max-w-7xl mx-auto px-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+          <div class="lg:col-span-5 space-y-space-md reveal lg:sticky lg:top-24">
+            <span class="partner-eyebrow font-label-sm text-label-sm uppercase tracking-widest">Distributors &amp; Partners</span>
+            <h2 id="partner-title" class="font-headline-md text-headline-md text-white">Partner with Delvastrix.<br /><span class="partner-accent">Grow with healthcare.</span></h2>
+            <p class="font-body-lg text-body-lg text-white/75">Pharmacies, hospital suppliers and regional distributors: build your business on one broad, quality-focused healthcare portfolio, for both human and animal health.</p>
+            <ol class="partner-steps">
+              <li><span>1</span><div><strong>Tell us about your business</strong><p>Your territory, customers and the segments you want to carry.</p></div></li>
+              <li><span>2</span><div><strong>Talk products and terms</strong><p>We discuss the range, requirements and how we can work together.</p></div></li>
+              <li><span>3</span><div><strong>Start supplying together</strong><p>Begin with the products that fit your market and grow from there.</p></div></li>
+            </ol>
+            <div class="flex flex-wrap gap-space-md pt-space-xs">
+              <a href="#contact" class="partner-cta inline-flex items-center justify-center gap-space-sm bg-tertiary-fixed-dim text-primary-container hover:brightness-105 font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-lg transition-all" data-interest="Distributorship">
+                <span class="material-symbols-outlined text-[20px]">handshake</span>
+                <span>Apply for Distributorship</span>
+              </a>
+              <a href="#studio" class="inline-flex items-center justify-center gap-space-sm border border-white/30 text-white hover:bg-white/10 font-label-lg text-label-lg px-space-lg py-3 rounded-lg transition-all">
+                <span class="material-symbols-outlined text-[20px]">3d_rotation</span>
+                <span>See products in 3D</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 tilt-wrap grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+            <div class="partner-card tilt reveal" style="--d:0s">
+              <span class="material-symbols-outlined">category</span>
+              <h3 class="font-title-md text-title-md">One partner, six segments</h3>
+              <p>Pharmaceuticals, medical devices, veterinary products, nutraceuticals, healthcare essentials and musculoskeletal care from a single source.</p>
+            </div>
+            <div class="partner-card tilt reveal" style="--d:.06s">
+              <span class="material-symbols-outlined">pets</span>
+              <h3 class="font-title-md text-title-md">Human and animal health</h3>
+              <p>A veterinary antibiotic range alongside human healthcare, so you can serve clinics, pharmacies and animal health providers.</p>
+            </div>
+            <div class="partner-card tilt reveal" style="--d:.12s">
+              <span class="material-symbols-outlined">verified</span>
+              <h3 class="font-title-md text-title-md">Quality and compliance first</h3>
+              <p>Quality, compliance and integrity are core values behind every product we offer.</p>
+            </div>
+            <div class="partner-card tilt reveal" style="--d:.18s">
+              <span class="material-symbols-outlined">3d_rotation</span>
+              <h3 class="font-title-md text-title-md">Products your customers can explore</h3>
+              <p>Share our 3D Product Studio with your buyers, so they can see and interact with products before they order.</p>
+            </div>
+            <div class="partner-card tilt reveal" style="--d:.24s">
+              <span class="material-symbols-outlined">handshake</span>
+              <h3 class="font-title-md text-title-md">Ethical, long-term partnerships</h3>
+              <p>Strategic partnerships and ethical business practices are part of our mission, not an afterthought.</p>
+            </div>
+            <div class="partner-card tilt reveal" style="--d:.30s">
+              <span class="material-symbols-outlined">trending_up</span>
+              <h3 class="font-title-md text-title-md">A growing range</h3>
+              <p>Our portfolio is expanding, starting with a core veterinary range, and partners grow with it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Team banner ================= -->
     <section class="team-banner w-full min-h-[420px] flex items-center" aria-label="Our people">
       <img src="assets/team-warehouse.jpg" width="1280" height="720" loading="lazy" alt="A smiling team of healthcare supply professionals in a stocked warehouse" />
@@ -605,6 +780,7 @@
                   <option>Nutraceuticals</option>
                   <option>Healthcare Essentials</option>
                   <option>Musculoskeletal Care</option>
+                  <option>Distributorship</option>
                   <option>Partnership</option>
                 </select>
               </div>
@@ -642,6 +818,8 @@
         <div>
           <h3 class="font-label-lg text-label-lg text-on-surface mb-space-md">Quick Links</h3>
           <ul class="space-y-space-sm">
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#studio">3D Product Studio</a></li>
+            <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#partner">Become a Distributor</a></li>
             <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#about">About</a></li>
             <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#products">Products</a></li>
             <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-colors" href="#veterinary">Veterinary</a></li>

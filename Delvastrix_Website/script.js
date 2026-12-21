@@ -96,6 +96,28 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
   });
 })();
 
+// "View in 3D" on product cards: jump to the 3D studio and load that product
+document.querySelectorAll('.view-3d').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const studio = document.getElementById('studio');
+    if (studio) studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.dispatchEvent(new CustomEvent('studio:select', { detail: btn.dataset.model }));
+  });
+});
+
+// Distributorship CTA: preselect the interest and prefill a starter message
+document.querySelectorAll('.partner-cta').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const interest = document.getElementById('enquiry-interest');
+    const message = document.getElementById('enquiry-message');
+    if (interest && btn.dataset.interest) interest.value = btn.dataset.interest;
+    if (message && !message.value) {
+      message.value = 'I am interested in becoming a Delvastrix distributor.\nTerritory / city: \nSegments of interest: ';
+    }
+    if (message) setTimeout(() => message.focus(), 600);
+  });
+});
+
 // Enquiry form (front-end only: shows a confirmation, does not send email yet)
 const enquiryForm = document.getElementById('enquiry-form');
 const formStatus = document.getElementById('form-status');
