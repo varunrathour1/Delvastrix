@@ -75,3 +75,7 @@ Thumbs.db
 # Extracted staging JSON (contains presigned S3 URLs)
 extracted_info.json
 
+
+# partner's scraped site dump (contains AWS-signed S3 URLs)
+lalit_frontend.vercel.app/
+lalit_frontend.vercel.app.zip

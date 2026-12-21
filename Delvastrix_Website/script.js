@@ -108,9 +108,9 @@ document.querySelectorAll('.view-3d').forEach((btn) => {
 // Distributorship CTA: preselect the interest and prefill a starter message
 document.querySelectorAll('.partner-cta').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const interest = document.getElementById('enquiry-interest');
+    const type = document.getElementById('enquiry-type');
     const message = document.getElementById('enquiry-message');
-    if (interest && btn.dataset.interest) interest.value = btn.dataset.interest;
+    if (type && btn.dataset.type) type.value = btn.dataset.type;
     if (message && !message.value) {
       message.value = 'I am interested in becoming a Delvastrix distributor.\nTerritory / city: \nSegments of interest: ';
     }

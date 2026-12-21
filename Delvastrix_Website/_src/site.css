@@ -263,6 +263,18 @@
 .partner-card p { color: rgba(232,241,248,.72); font-size: .93rem; line-height: 1.5; }
 .partner-card.tilt.is-tilting { box-shadow: 0 24px 50px -18px rgba(0,0,0,.6); }
 
+.partner-call { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .92rem; color: rgba(232,241,248,.75); }
+.partner-call .material-symbols-outlined { font-size: 18px; color: #5fe3d6; }
+.partner-call a { color: #f2c14e; font-weight: 600; }
+.partner-call a:hover { text-decoration: underline; }
+
+/* ---------- Contact ---------- */
+.phone-chip {
+  display: inline-flex; align-items: center; padding: .4rem .8rem; border-radius: 9999px; font-weight: 600; font-size: .9rem;
+  color: #0b2545; background: rgba(19,168,158,.1); border: 1px solid rgba(19,168,158,.35); transition: background .2s ease, color .2s ease;
+}
+.phone-chip:hover { background: #13a89e; color: #fff; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-badge, .photo-badge, .studio-hint { animation: none; }
